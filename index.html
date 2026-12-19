@@ -305,17 +305,7 @@
             gap: 6px;
         }
 
-        .timer-badge.warning {
-            animation: timerPulse 0.5s infinite alternate;
-            background: rgba(255, 71, 87, 0.3);
-            border-color: #ff4757;
-            color: #ff4757;
-        }
 
-        @keyframes timerPulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.1); }
-        }
 
         /* Live Brain Gauge Meter */
         .gauge-container {
@@ -661,7 +651,6 @@
             <div id="screen-gameplay" class="screen">
                 <div class="quiz-header">
                     <div class="progress-text" id="progressText">প্রশ্ন ১ / ১০</div>
-                    <div class="timer-badge" id="timerBadge">⏰ <span id="timerText">১৫</span>s</div>
                 </div>
 
                 <!-- Live Brain vs Potato Meter -->
@@ -1060,9 +1049,6 @@
         let selectedQuestions = [];
         let currentQIndex = 0;
         let score = 0;
-        let timerDuration = 15;
-        let timer = 15;
-        let timerInterval = null;
         let finalBadge = {};
         let used5050 = false;
         let usedPoll = false;
@@ -1072,9 +1058,6 @@
             document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
             elem.classList.add('active');
             playSound('click');
-
-            if (mNum === 2) timerDuration = 5;
-            else timerDuration = 15;
         }
 
         // Floating Background Emojis
@@ -1188,13 +1171,11 @@
             const timerBadge = document.getElementById('timerBadge');
             const timerText = document.getElementById('timerText');
 
-            timerBadge.classList.remove('warning');
             timerText.innerText = timer;
 
             timerInterval = setInterval(() => {
                 timer--;
                 timerText.innerText = timer;
-                if (timer <= 3) timerBadge.classList.add('warning');
 
                 if (timer <= 0) {
                     clearInterval(timerInterval);
