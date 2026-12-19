@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাথা নাকি আলু? 🤣 - DEVELOPER BY HUZAIFA SANI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: #080214;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Emojis */
+        .emoji-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.25;
+            animation: floatAnim 12s infinite linear;
+        }
+
+        @keyframes floatAnim {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.35; }
+            80% { opacity: 0.35; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .game-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 680px;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(20, 8, 38, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 0, 127, 0.35);
+            border-radius: 30px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(121, 40, 202, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1.title {
+            font-size: 2.9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff007f, #7928ca, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-size: 1.12rem;
+            color: #d1d5db;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        /* Funny Sher/Shayari Box */
+        .sher-box {
+            background: rgba(255, 234, 0, 0.08);
+            border: 1.5px dashed #ffea00;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #ffea00;
+            font-weight: 600;
+            line-height: 1.5;
+            box-shadow: 0 0 15px rgba(255, 234, 0, 0.15);
+        }
+
+        /* Input styling */
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-size: 0.95rem;
+            color: #ff007f;
+            font-weight: bold;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 320px;
+            padding: 14px 22px;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 242, 254, 0.5);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            border-color: #ff007f;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+        }
+
+        /* Mode Buttons */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .mode-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 14px 10px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mode-card:hover, .mode-card.active {
+            background: rgba(255, 0, 127, 0.2);
+            border-color: #ff007f;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .mode-card .mode-icon {
+            font-size: 2rem;
+        }
+
+        .mode-card .mode-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #00f2fe;
+        }
+
+        /* Buttons */
+        .btn-main {
+            background: linear-gradient(135deg, #ff007f, #7928ca);
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 800;
+            border: none;
+            padding: 16px 42px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.6), 0 0 15px rgba(121, 40, 202, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(255, 0, 127, 0.8), 0 0 25px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-main:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00f2fe;
+            transform: translateY(-2px);
+        }
+
+        /* Lifeline Buttons */
+        .lifeline-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-life {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-life:hover:not(:disabled) {
+            background: #00f2fe;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-life:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: #555;
+            color: #888;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gameplay Top Bar */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 12px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #00f2fe;
+        }
+
+        .timer-badge {
+            background: rgba(255, 0, 127, 0.2);
+            border: 1.5px solid #ff007f;
+            color: #ff007f;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timer-badge.warning {
+            animation: timerPulse 0.5s infinite alternate;
+            background: rgba(255, 71, 87, 0.3);
+            border-color: #ff4757;
+            color: #ff4757;
+        }
+
+        @keyframes timerPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Live Brain Gauge Meter */
+        .gauge-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, #ff007f, #ffea00, #2ed573);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Question Box */
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 22px;
+            line-height: 1.5;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 480px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-radius: 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.3;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(255, 0, 127, 0.15);
+            border-color: #ff007f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+        }
+
+        .option-btn.correct {
+            background: rgba(46, 213, 115, 0.28) !important;
+            border-color: #2ed573 !important;
+            color: #2ed573 !important;
+            box-shadow: 0 0 20px rgba(46, 213, 115, 0.5);
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 71, 87, 0.28) !important;
+            border-color: #ff4757 !important;
+            color: #ff4757 !important;
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+        }
+
+        .option-prefix {
+            background: rgba(255, 255, 255, 0.1);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Shaking Screen Effect */
+        .shake {
+            animation: shakeAnim 0.35s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shakeAnim {
+            10%, 90% { transform: translate3d(-4px, 0, 0) rotate(-1.5deg); }
+            20%, 80% { transform: translate3d(5px, 0, 0) rotate(2.5deg); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0) rotate(-3.5deg); }
+            40%, 60% { transform: translate3d(7px, 0, 0) rotate(3.5deg); }
+        }
+
+        /* Comment Modal */
+        .comment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .comment-content {
+            background: #190a30;
+            border: 2px solid #00f2fe;
+            border-radius: 26px;
+            padding: 30px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 45px rgba(0, 242, 254, 0.5);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .comment-emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .comment-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffea00;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        /* Result Screen Styling */
+        .result-badge-icon {
+            font-size: 5.5rem;
+            margin-bottom: 10px;
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        .result-player-name {
+            font-size: 1.35rem;
+            color: #00f2fe;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .result-title {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #ffea00;
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 1.35rem;
+            color: #ff007f;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        /* DEVELOPER BY HUZAIFA SANI CARD */
+        .dev-card-main {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(121, 40, 202, 0.4));
+            border: 2px solid #00f2fe;
+            border-radius: 24px;
+            padding: 18px 24px;
+            margin: 22px 0 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4), inset 0 0 15px rgba(255, 0, 127, 0.2);
+            animation: devGlow 2s infinite alternate;
+        }
+
+        @keyframes devGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); }
+            100% { box-shadow: 0 0 35px rgba(255, 0, 127, 0.7); }
+        }
+
+        .dev-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff007f, #00f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.7);
+        }
+
+        .dev-info {
+            text-align: left;
+        }
+
+        .dev-title-text {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #00f2fe;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        .dev-sub-text {
+            font-size: 0.9rem;
+            color: #ffea00;
+            font-weight: 600;
+        }
+
+        .result-share-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        /* Footer Credit */
+        footer.game-footer {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #a0aec0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Canvas */
+        #resultCanvas {
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #00f2fe;
+            color: #000;
+            font-weight: 800;
+            padding: 12px 26px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.5);
+            z-index: 10000;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="emoji-bg" id="emojiBg"></div>
+
+    <div class="game-wrapper">
+        <div class="card" id="mainCard">
+            <!-- 1. WELCOME SCREEN -->
+            <div id="screen-welcome" class="screen active">
+                <div style="font-size: 4.8rem; margin-bottom: 10px;">🥔🧠</div>
+                <h1 class="title">মাথা নাকি আলু? 🤣</h1>
+                <p class="subtitle">তোমার মাথায় বুদ্ধি আছে, নাকি শুধু বাতাস? ১০টি অদ্ভুত ধাঁধার উত্তর দিয়ে নিজের আসল হিউমার লেভেল পরীক্ষা করো!</p>
+
+                <!-- Funny Sher / Shayari Box -->
+                <div class="sher-box" id="welcomeSher">
+                    📜 "গোলাপের চেয়ে মিষ্টি তোমার গায়ের সুবাস,<br>ব্রেন যদি আলু হয় কাটবে সারাটা মাস! 🥔"
+                </div>
+
+                <div class="input-group">
+                    <label for="playerNameInput" class="input-label">আপনার নাম লিখুন:</label>
+                    <input type="text" id="playerNameInput" class="name-input" placeholder="আপনার সুন্দর নাম লিখুন..." value="হুজাইফা">
+                </div>
+
+                <!-- Game Mode Selector -->
+                <div class="mode-grid">
+                    <div class="mode-card active" id="mode1" onclick="selectMode(1, this)">
+                        <div class="mode-icon">🥔</div>
+                        <div class="mode-title">ক্লাসিক ব্রেন টেস্ট</div>
+                    </div>
+                    <div class="mode-card" id="mode2" onclick="selectMode(2, this)">
+                        <div class="mode-icon">⚡</div>
+                        <div class="mode-title">র‍্যাপিড ফায়ার (৫s)</div>
+                    </div>
+                    <div class="mode-card" id="mode3" onclick="selectMode(3, this)">
+                        <div class="mode-icon">🤣</div>
+                        <div class="mode-title">ফানি রোস্ট ও শায়রী</div>
+                    </div>
+                    <div class="mode-card" id="mode4" onclick="selectMode(4, this)">
+                        <div class="mode-icon">🧠</div>
+                        <div class="mode-title">সুপার জিনিয়াস মোড</div>
+                    </div>
+                </div>
+
+                <button class="btn-main" onclick="startGame()">
+                    🎮 চ্যালেঞ্জ শুরু করো! 🚀
+                </button>
+
+                <!-- DEVELOPER BY HUZAIFA SANI CARD -->
+                <div class="dev-card-main">
+                    <div class="dev-avatar">👨‍💻</div>
+                    <div class="dev-info">
+                        <div class="dev-title-text">DEVELOPER BY HUZAIFA SANI</div>
+                        <div class="dev-sub-text">✨ Official Game Creator & Developer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. GAMEPLAY SCREEN -->
+            <div id="screen-gameplay" class="screen">
+                <div class="quiz-header">
+                    <div class="progress-text" id="progressText">প্রশ্ন ১ / ১০</div>
+                    <div class="timer-badge" id="timerBadge">⏰ <span id="timerText">১৫</span>s</div>
+                </div>
+
+                <!-- Live Brain vs Potato Meter -->
+                <div class="gauge-container" title="ব্রেন বনাম আলু মিটার">
+                    <div class="gauge-fill" id="gaugeFill"></div>
+                </div>
+
+                <!-- Lifelines Bar -->
+                <div class="lifeline-bar">
+                    <button class="btn-life" id="life5050" onclick="use5050()">⚡ ৫০:৫০ ট্রিক</button>
+                    <button class="btn-life" id="lifePoll" onclick="useAudiencePoll()">👥 অডিয়েন্স পোল</button>
+                    <button class="btn-life" id="lifeVoice" onclick="toggleVoice()">🔊 ভয়েস: ON</button>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    প্রশ্ন এখানে আসবে...
+                </div>
+
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Options -->
+                </div>
+            </div>
+
+            <!-- 3. RESULT SCREEN -->
+            <div id="screen-result" class="screen">
+                <div class="result-badge-icon" id="resultIcon">🥔</div>
+                <div class="result-player-name" id="resultPlayerName">👤 খেলোয়াড়: হুজাইফা</div>
+                <div class="result-title" id="resultTitle">তুমি আসলেই আলু!</div>
+                <div class="result-score" id="resultScore">স্কোর: ০ / ১০</div>
+                <p id="resultDesc" style="color: #d1d5db; font-size: 1.05rem; line-height: 1.5; margin-bottom: 15px;">
+                    ব্যাখ্যা এখানে আসবে...
+                </p>
+
+                <!-- DEVELOPER BY HUZAIFA SANI CARD ON RESULT SCREEN -->
+                <div class="dev-card-main">
+                    <div class="dev-avatar">👑</div>
+                    <div class="dev-info">
+                        <div class="dev-title-text">DEVELOPER BY HUZAIFA SANI</div>
+                        <div class="dev-sub-text">✨ Mastermind Developer & Designer</div>
+                    </div>
+                </div>
+
+                <div class="result-share-group">
+                    <button class="btn-main" style="padding: 12px 26px; font-size: 1rem;" onclick="downloadCard()">
+                        📥 রেজাল্ট কার্ড ডাউনলোড (PNG)
+                    </button>
+                    <button class="btn-secondary" onclick="shareFacebook()">
+                        📘 ফেসবুক শেয়ার
+                    </button>
+                    <button class="btn-secondary" onclick="copyResultText()">
+                        📋 রেজাল্ট কপি করো
+                    </button>
+                    <button class="btn-secondary" style="background: rgba(255, 0, 127, 0.2); border-color: #ff007f;" onclick="restartGame()">
+                        🔄 আবার খেলো
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            Designed & Developed with ❤️ by Huzaifa Sani
+        </footer>
+    </div>
+
+    <!-- Unexpected Response Comment Modal -->
+    <div class="comment-modal" id="commentModal">
+        <div class="comment-content">
+            <div class="comment-emoji" id="modalEmoji">😂</div>
+            <div class="comment-text" id="modalText">কমেন্ট এখানে আসবে!</div>
+            <button class="btn-main" style="padding: 10px 30px; font-size: 1rem;" onclick="closeModal()">
+                পরের প্রশ্ন ➡️
+            </button>
+        </div>
+    </div>
+
+    <canvas id="resultCanvas" width="600" height="660"></canvas>
+    <div class="toast" id="toastMsg">কপি করা হয়েছে!</div>
+
+    <script>
+        // --- FUNNY BENGALI SHER / SHAYARI POOL ---
+        const funnyShayari = [
+            "📜 \"গোলাপের চেয়ে মিষ্টি তোমার গায়ের সুবাস,\nব্রেন যদি আলু হয় কাটবে সারাটা মাস! 🥔\"",
+            "📜 \"আকাশে ওড়ে পাখি, নদীতে সাঁতারে মাছ,\nভুল উত্তর দিলে মাথার ওপর পড়বে বাঁশ! 🎋\"",
+            "📜 \"চা ছাড়া যেমন জমে না সিঙ্গারা আড্ডা,\nমাথায় বুদ্ধি না থাকলে ধাঁধা মেলে না! ☕\"",
+            "📜 \"জাদুকর দেখায় জাদু, মেলায় নাচে বানর,\nউত্তর ভুল দিলে তুমি হয়ে যাবে গাধার সহোদর! 😜\"",
+            "📜 \"চাঁদের আলো মিষ্টি, রোদের আলো গরম,\nভুল উত্তর দেখে আলুরও লাগছে ভীষণ শরম! 🥔🙈\""
+        ];
+
+        // --- HILARIOUS WRONG ANSWER ROASTS ---
+        const wrongRoasts = [
+            "ভাইরে ভাই! এই উত্তর দেখে আলুও কান্নাকাটি শুরু করেছে! 🥔😭",
+            "তোমার ভুল উত্তর দেখে গুগল সার্চ ইঞ্জিন হ্যাং হয়ে গেছে! 😵",
+            "এত ভুল উত্তর দিলে তো বিসিএস নয়, আলু বেচার চাকরিও পাবা না! 😜",
+            "বুদ্ধি মনে হয় ফ্রিজে রেখে গেম খেলতে আসছো! 🥶",
+            "আল্লাহ রে! তোমার মাথার বুদ্ধি মনে হয় মহাকাশে ঘুরতে গেছে! 🛸"
+        ];
+
+        // --- 30 TRICKY BENGALI QUESTIONS POOL ---
+        const questionPool = [
+            {
+                q: "মোরগের ডিম যদি ডানের বদলে বামে পড়ে, তাহলে ওটা কার?",
+                options: ["মোরগের", "মুরগির", "মোরগ তো ডিমই দেয় না বোকা! 🐔", "প্রতিবেশীর"],
+                correct: 2,
+                comment: "মোরগ ডিম দেয় কবে থেকে ভাই? মাথাটা একটু চেক করাও! 😂"
+            },
+            {
+                q: "একটি ঘরের ৪টি কোনায় ৪টি বিড়াল বসে আছে। প্রতিটি বিড়ালের সামনে ৩টি করে বিড়াল। ঘরে মোট বিড়াল কয়টি?",
+                options: ["১২টি", "৪টি 🐱", "১৬টি", "১টি"],
+                correct: 1,
+                comment: "হিসাব সোজা! ৪ কোনায় ৪টা থাকলে তো একে অপরের সামনেই থাকবে! 🧠"
+            },
+            {
+                q: "এমন কোন জিনিস যা যত কাটবে তত বড় হবে?",
+                options: ["গাছ", "বাঁশ", "গর্ত 🕳️", "চুল"],
+                correct: 2,
+                comment: "গর্ত যত কাটবা, তত বড়ই হবে ভাই! 🕳️"
+            },
+            {
+                q: "আপনার ব্যাগে ৪টি আপেল আছে, আপনি ৩টি নিয়ে নিলেন। এখন আপনার কাছে কয়টি আপেল আছে?",
+                options: ["১টি", "৩টি 🍎", "৪টি", "০টি"],
+                correct: 1,
+                comment: "আরে ভাই, ৩টি তো আপনি নিজেই নিছেন! তো আপনার হাতে ৩টিই থাকবে না? 😂"
+            },
+            {
+                q: "যদি বিড়ালকে বিড়াল না বলে কুকুর বলা হয়, আর কুকুরকে পাখি বলা হয়—তবে আকাশে উড়বে কে?",
+                options: ["বিড়াল", "পাখি", "কুকুর 🐶", "বিমান"],
+                correct: 2,
+                comment: "কারণ আমরাই তো কুকুরকে 'পাখি' নাম দিয়েছি! 🐶✈️"
+            },
+            {
+                q: "কোন জিনিসটি ভাঙলে সবাই খুশি হয়?",
+                options: ["গ্লাস", "রেকর্ড 🏆", "মোবাইল", "মন"],
+                correct: 1,
+                comment: "বিশ্ব রেকর্ড ভাঙলে তো সবাই হাততালিই দেবে! 🏆"
+            },
+            {
+                q: "কোন জিনিস যত কাঁদে, তত ছোট হয়?",
+                options: ["শিশু", "মোমবাতি 🕯️", "বরফ", "মেঘ"],
+                correct: 1,
+                comment: "মোমের কান্না মানে গলানো! 🕯️"
+            },
+            {
+                q: "এমন কোন হাত আছে যা দিয়ে কিছু ধরা যায় না?",
+                options: ["রোবটের হাত", "ঘড়ির কাঁটা (হাত) ⏰", "ভূত", "ছবি"],
+                correct: 1,
+                comment: "টিক টিক ঘড়ির কাঁটাই হলো ঘড়ির হাত! ⏰"
+            },
+            {
+                q: "আপনি একটি দৌড় প্রতিযোগিতায় ২য় স্থান অর্জনকারীকে অতিক্রম করলেন। এখন আপনি কোন স্থানে আছেন?",
+                options: ["১ম", "২য় 🥈", "৩য়", "আউট"],
+                correct: 1,
+                comment: "২য় কে পেছনে ফেললে তো আপনি ২য় ই হবেন, ১ম তো সামনেই আছে! 🏃"
+            },
+            {
+                q: "যার চোখ আছে কিন্তু দেখে না, মুখ আছে কিন্তু কথা বলে না, সে কে?",
+                options: ["অন্ধ মানুষ", "পুতুল 🪆", "মোবাইল", "সাপ"],
+                correct: 1,
+                comment: "পুতুলের চোখ-মুখ সবই আছে কিন্তু কোনো কাজ নাই! 🪆"
+            },
+            {
+                q: "কোন জিনিস ব্যবহারের আগে ভেঙে ফেলতে হয়?",
+                options: ["নিয়ম", "ডিম 🥚", "নারকেল", "গ্লাস"],
+                correct: 1,
+                comment: "না ভেঙে ডিম ভাজি করবা নাকি ভাই? 🍳"
+            },
+            {
+                q: "এক কেজির তুলা নাকি এক কেজির লোহা—কোনটি বেশি ভারী?",
+                options: ["লোহা", "তুলা", "দুটোই সমান ভারী! ⚖️", "বাতাস"],
+                correct: 2,
+                comment: "দুটোই ১ কেজি ভাই! লোহা দেখে ভয় পাইছো নাকি? 😂"
+            },
+            {
+                q: "এমন কোন শহর আছে যার কোনো রাস্তা বা বাড়িঘর নেই?",
+                options: ["ভূতুড়ে শহর", "মানচিত্রের শহর 🗺️", "আটলান্টিস", "মঙ্গল গ্রহ"],
+                correct: 1,
+                comment: "মানচিত্র ছাড়া এমন শহর বাস্তবে কই পাবা? 🗺️"
+            },
+            {
+                q: "কোন মাস সবচেয়ে ছোট?",
+                options: ["ফেব্রুয়ারি", "মে মাস 🗓️", "ডিসেম্বর", "মার্চ"],
+                correct: 1,
+                comment: "'মে' (May) বানান মাত্র ২ অক্ষরের! অক্ষরের দিক দিয়ে তো এটাই ছোট! 😜"
+            },
+            {
+                q: "যদি ১টি ইলেকট্রিক ট্রেন উত্তরে যায় আর বাতাস দক্ষিণে বয়, তবে ধোঁয়া কোন দিকে যাবে?",
+                options: ["উত্তর", "দক্ষিণ", "ইলেকট্রিক ট্রেনের কোনো ধোঁয়া হয় না! ⚡", "পূর্ব"],
+                correct: 2,
+                comment: "ইলেকট্রিক ট্রেনে ধোঁয়া কই পাইলা ভাই? কারেন্টে চলে তো! ⚡"
+            },
+            {
+                q: "আপনার কাছে ৩টি আপেল ও ৪টি কমলা আছে, অন্য হাত দিয়ে ১টি কলা নিলেন। আপনার কাছে মোট কি আছে?",
+                options: ["৮টি ফল", "বড় দুটো হাত! 🖐️", "৭টি ফল", "ফলের দোকান"],
+                correct: 1,
+                comment: "এত ফল একসাথে ধরতে তো বিশাল বড় হাত লাগবে ভাই! 🖐️"
+            },
+            {
+                q: "সব মানুষ ঘুমানোর সময় চোখ বন্ধ করে কেন?",
+                options: ["ক্লান্তির জন্য", "চোখ খোলা রাখলে দেখা যায় তাই! 👀", "অন্ধকারের জন্য", "স্বপ্ন দেখতে"],
+                correct: 1,
+                comment: "চোখ খোলা রাখলে ঘুমাবে কেমনে ভাই? দেখা যাবে না? 😂"
+            },
+            {
+                q: "এমন কোন কথা যা আপনি কখনোই 'হ্যাঁ' বলতে পারবেন না?",
+                options: ["তুমি কি সত্যি বলছ?", "তুমি কি ঘুমাচ্ছ? 😴", "তুমি কি আছ?", "তুমি কি খেয়েছ?"],
+                correct: 1,
+                comment: "ঘুমালে তো কথা বলাই সম্ভব না, 'হ্যাঁ' বলবা কেমনে? 😴"
+            },
+            {
+                q: "এমন কি জিনিস যা আপনার, কিন্তু ব্যবহার করে অন্যরা বেশি?",
+                options: ["টাকা", "আপনার নাম 🏷️", "ফোন", "জামা"],
+                correct: 1,
+                comment: "আপনার নাম তো অন্যরাই ডেকে ডেকে শেষ করে! 😂"
+            },
+            {
+                q: "কোন জিনিসের পা নেই, কিন্তু চলে?",
+                options: ["বাতাস", "সময় ⏰", "মেঘ", "সাপ"],
+                correct: 1,
+                comment: "টিক টিক করে সময় কেবল চলেই যায়! ⏰"
+            },
+            {
+                q: "কোন প্রাণীর রক্ত নীল রঙের হয়?",
+                options: ["হাঙর", "অক্টোপাস 🐙", "তিমি", "নীল তিমি"],
+                correct: 1,
+                comment: "অক্টোপাসের শরীরে তামা থাকায় রক্ত নীল হয়! 🐙"
+            },
+            {
+                q: "আপনি একটি অন্ধকার ঘরে আছেন যার ভেতর মোমবাতি, স্টোভ ও হারিকেন আছে। ১টি মাত্র ম্যাচকাঠি থাকলে কোনটা আগে জ্বালাবেন?",
+                options: ["মোমবাতি", "ম্যাচকাঠিটি! 🌩️", "হারিকেন", "স্টোভ"],
+                correct: 1,
+                comment: "আগে তো দেশলাই কাঠিটাই জ্বালাতে হবে ভাই! 🔥"
+            },
+            {
+                q: "এমন কোন জিনিস যা যত বেশি শুকানো হয়, তত বেশি ভিজে যায়?",
+                options: ["রোদ", "তোয়ালে / গামছা 🧴", "পানি", "জামা"],
+                correct: 1,
+                comment: "তোয়ালে দিয়ে মোছার সময় ওটা নিজেই ভিজে যায়! 🧴"
+            },
+            {
+                q: "এক ব্যক্তি কোনো ছাতা ছাড়াই মুষলধারে বৃষ্টিতে ঘুরছিল, কিন্তু তার মাথার একটা চুলও ভিজল না! কেন?",
+                options: ["সে টুপি পরা ছিল", "সে একদম টেকো (টাক মাথা)! 👨‍🦲", "রেইনকোট পরা ছিল", "সে ঘরে ছিল"],
+                correct: 1,
+                comment: "মাথায় চুলই না থাকলে ভিজবে কী ভাই? 👨‍🦲"
+            },
+            {
+                q: "কোন প্রাণী কখনো ঘুমায় না?",
+                options: ["পিঁপড়া 🐜", "বিড়াল", "পেঁচা", "বাদুড়"],
+                correct: 0,
+                comment: "পিঁপড়ারা জীবনেও ঘুমায় না, খালি কাজই করে! 🐜"
+            },
+            {
+                q: "একজন মানুষ ৮ দিন না ঘুমিয়ে কীভাবে বাঁচতে পারে?",
+                options: ["কফি খেয়ে", "সে রাতে ঘুমায়! 🌙", "গান শুনে", "ওষুধ খেয়ে"],
+                correct: 1,
+                comment: "দিনে না ঘুমিয়ে তো রাতে সবাই ঘুমায় ভাই! 😂"
+            },
+            {
+                q: "এমন কোন জিনিস যা ভাঙার পর শব্দ হয় না?",
+                options: ["গ্লাস", "বিশ্বাস / মন 💔", "পাতিল", "কাচ"],
+                correct: 1,
+                comment: "মন বা বিশ্বাস ভাঙলে কোনো আওয়াজ হয় না! 💔"
+            },
+            {
+                q: "এমন কোন ঘর আছে যার কোনো দরজা-জানালা কিছুই নেই?",
+                options: ["জেলখানা", "মাশরুম (Mushroom) 🍄", "গুহা", "খাঁচা"],
+                correct: 1,
+                comment: "মাশরুম (Mushroom) বা ব্যাঙের ছাতার কোনো দরজা থাকে না! 🍄"
+            },
+            {
+                q: "কোন নদী সবচেয়ে বেশি শুকনা কিন্তু তাতে পানি থাকে?",
+                options: ["নীল নদ", "মানচিত্রের নদী 🗺️", "পদ্মা", "ড্রেন"],
+                correct: 1,
+                comment: "মানচিত্রে কি সত্যি পানি থাকে ভাই? 😂"
+            },
+            {
+                q: "কোন জিনিস যত বেশি নেয় মানুষ, তত বেশি রেখে যায়?",
+                options: ["টাকা", "পদচিহ্ন (পায়ের ছাপ) 👣", "সময়", "স্মৃতি"],
+                correct: 1,
+                comment: "যত হাঁটবা, তত পায়ের ছাপ পেছনে রেখে যাবা! 👣"
+            }
+        ];
+
+        // --- SPEECH SYNTHESIS ENGINE ---
+        let voiceEnabled = true;
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById('lifeVoice');
+            btn.innerText = `🔊 ভয়েস: ${voiceEnabled ? 'ON' : 'OFF'}`;
+            playSound('click');
+        }
+
+        function speakComment(text) {
+            if (!voiceEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/[\uE000-\uF8FF]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDDFF]/g, '');
+            const ut = new SpeechSynthesisUtterance(cleanText);
+            ut.lang = 'bn-BD';
+            ut.pitch = 1.25;
+            ut.rate = 1.05;
+            window.speechSynthesis.speak(ut);
+        }
+
+        // --- WEB AUDIO API SOUND ENGINE ---
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, now);
+                    osc.frequency.exponentialRampToValueAtTime(900, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'correct') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((f, i) => {
+                        setTimeout(() => {
+                            const o = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            const t = ctx.currentTime;
+                            o.type = 'triangle';
+                            o.frequency.setValueAtTime(f, t);
+                            g.gain.setValueAtTime(0.25, t);
+                            g.gain.exponentialRampToValueAtTime(0.01, t + 0.2);
+                            o.connect(g);
+                            g.connect(ctx.destination);
+                            o.start(t);
+                            o.stop(t + 0.2);
+                        }, i * 80);
+                    });
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.exponentialRampToValueAtTime(50, now + 0.45);
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'win') {
+                    const fanfare = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
+                    fanfare.forEach((f, i) => {
+                        setTimeout(() => {
+                            const o = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            const t = ctx.currentTime;
+                            o.type = 'square';
+                            o.frequency.setValueAtTime(f, t);
+                            g.gain.setValueAtTime(0.2, t);
+                            g.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+                            o.connect(g);
+                            g.connect(ctx.destination);
+                            o.start(t);
+                            o.stop(t + 0.3);
+                        }, i * 120);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // --- GAME STATE & MODES ---
+        let playerName = "হুজাইফা";
+        let selectedMode = 1;
+        let selectedQuestions = [];
+        let currentQIndex = 0;
+        let score = 0;
+        let timerDuration = 15;
+        let timer = 15;
+        let timerInterval = null;
+        let finalBadge = {};
+        let used5050 = false;
+        let usedPoll = false;
+
+        function selectMode(mNum, elem) {
+            selectedMode = mNum;
+            document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+            elem.classList.add('active');
+            playSound('click');
+
+            if (mNum === 2) timerDuration = 5;
+            else timerDuration = 15;
+        }
+
+        // Floating Background Emojis
+        const emojis = ['🥔', '🧠', '🤡', '🐐', '👑', '😜', '👻', '🤪', '⚡', '💣'];
+        const emojiBg = document.getElementById('emojiBg');
+        for (let i = 0; i < 22; i++) {
+            const div = document.createElement('div');
+            div.className = 'floating-emoji';
+            div.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animationDelay = Math.random() * 10 + 's';
+            div.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            emojiBg.appendChild(div);
+        }
+
+        function setRandomSher() {
+            const sh = funnyShayari[Math.floor(Math.random() * funnyShayari.length)];
+            document.getElementById('welcomeSher').innerHTML = sh.replace(/\n/g, '<br>');
+        }
+        setRandomSher();
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + screenId).classList.add('active');
+        }
+
+        function startGame() {
+            playSound('click');
+            const inputVal = document.getElementById('playerNameInput').value.trim();
+            playerName = inputVal || "হুজাইফা";
+
+            score = 0;
+            currentQIndex = 0;
+            used5050 = false;
+            usedPoll = false;
+            document.getElementById('life5050').disabled = false;
+            document.getElementById('lifePoll').disabled = false;
+
+            let shuffled = [...questionPool].sort(() => 0.5 - Math.random());
+            selectedQuestions = shuffled.slice(0, 10);
+
+            showScreen('gameplay');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQIndex >= 10) {
+                finishGame();
+                return;
+            }
+
+            const qData = selectedQuestions[currentQIndex];
+            document.getElementById('progressText').innerText = `প্রশ্ন ${currentQIndex + 1} / ১০`;
+
+            let gaugePercent = Math.max(10, Math.min(100, (score / 10) * 100));
+            document.getElementById('gaugeFill').style.width = `${gaugePercent}%`;
+            document.getElementById('questionBox').innerText = qData.q;
+
+            let optionsWithIndex = qData.options.map((opt, idx) => ({ text: opt, isCorrect: idx === qData.correct }));
+            optionsWithIndex.sort(() => 0.5 - Math.random());
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            const prefixes = ['A', 'B', 'C', 'D'];
+            optionsWithIndex.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.isCorrect = opt.isCorrect;
+                btn.innerHTML = `<span class="option-prefix">${prefixes[idx]}</span> <span class="opt-text">${opt.text}</span>`;
+                btn.onclick = () => selectAnswer(opt.isCorrect, qData.comment, btn);
+                grid.appendChild(btn);
+            });
+
+            resetTimer();
+        }
+
+        function use5050() {
+            if (used5050) return;
+            used5050 = true;
+            document.getElementById('life5050').disabled = true;
+            playSound('click');
+
+            const btns = Array.from(document.querySelectorAll('.option-btn'));
+            const wrongBtns = btns.filter(b => b.dataset.isCorrect !== 'true');
+
+            wrongBtns.sort(() => 0.5 - Math.random());
+            wrongBtns[0].style.visibility = 'hidden';
+            wrongBtns[1].style.visibility = 'hidden';
+            showToast("⚡ ৫০:৫০ ট্রিক দুটি ভুল অপশন সরিয়ে দিল!");
+        }
+
+        function useAudiencePoll() {
+            if (usedPoll) return;
+            usedPoll = true;
+            document.getElementById('lifePoll').disabled = true;
+            playSound('click');
+
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                const isC = b.dataset.isCorrect === 'true';
+                const percent = isC ? Math.floor(Math.random() * 20 + 70) : Math.floor(Math.random() * 15 + 5);
+                b.querySelector('.opt-text').innerText += ` 📊 (${percent}%)`;
+            });
+            showToast("👥 অডিয়েন্স পোল দেওয়া হয়েছে!");
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timer = timerDuration;
+            const timerBadge = document.getElementById('timerBadge');
+            const timerText = document.getElementById('timerText');
+
+            timerBadge.classList.remove('warning');
+            timerText.innerText = timer;
+
+            timerInterval = setInterval(() => {
+                timer--;
+                timerText.innerText = timer;
+                if (timer <= 3) timerBadge.classList.add('warning');
+
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            playSound('wrong');
+            document.getElementById('mainCard').classList.add('shake');
+            setTimeout(() => document.getElementById('mainCard').classList.remove('shake'), 400);
+
+            disableOptions();
+            showModal("⏰ সময় শেষ!", "টাইম শেষ হয়ে গেছে! পরবর্তী প্রশ্নের জন্য তৈরি হও!", "⏳");
+        }
+
+        function disableOptions() {
+            document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        }
+
+        function selectAnswer(isCorrect, commentText, clickedBtn) {
+            clearInterval(timerInterval);
+            disableOptions();
+
+            if (isCorrect) {
+                score++;
+                clickedBtn.classList.add('correct');
+                playSound('correct');
+                showModal("🎉 দারুণ! সঠিক উত্তর!", commentText, "✅");
+            } else {
+                clickedBtn.classList.add('wrong');
+                playSound('wrong');
+                document.getElementById('mainCard').classList.add('shake');
+                setTimeout(() => document.getElementById('mainCard').classList.remove('shake'), 400);
+
+                const randomRoast = wrongRoasts[Math.floor(Math.random() * wrongRoasts.length)];
+                showModal("❌ ভুল উত্তর!", `${randomRoast}\n\n💡 সঠিক ব্যাখ্যা: ${commentText}`, "🤪");
+            }
+        }
+
+        function showModal(title, text, emoji) {
+            document.getElementById('modalEmoji').innerText = emoji;
+            const fullText = `${title}\n\n${text}`;
+            document.getElementById('modalText').innerText = fullText;
+            document.getElementById('commentModal').style.display = 'flex';
+            speakComment(fullText);
+        }
+
+        function closeModal() {
+            playSound('click');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('commentModal').style.display = 'none';
+            currentQIndex++;
+            loadQuestion();
+        }
+
+        // --- FINISH GAME & RESULTS ---
+        function finishGame() {
+            clearInterval(timerInterval);
+            showScreen('result');
+
+            let badge = {};
+            if (score <= 2) {
+                badge = { icon: "🥔", title: "তুমি আসলেই আলু!", desc: "তোমার মাথায় মনে হয় শুধু আলুভর্তা ভরা! আরেকটু চেষ্টা করে দেখো!" };
+            } else if (score <= 4) {
+                badge = { icon: "🤡", title: "বুদ্ধি ছুটিতে আছে!", desc: "আজকে মনে হয় তোমার মস্তিষ্ক ঘুমাচ্ছে! আরেকবার ট্রাই করো!" };
+            } else if (score <= 6) {
+                badge = { icon: "🐐", title: "মোটামুটি চালাক!", desc: "খারাপ না! তোমার বুদ্ধির ধার মন্দ না, আরেকটু ব্রেন খাটাও!" };
+            } else if (score <= 8) {
+                badge = { icon: "🧠", title: "তোমার মাথায় কিছু আছে!", desc: "সাবাস! তোমার টাইমিং এবং সাধারণ জ্ঞান বেশ প্রখর!" };
+            } else {
+                badge = { icon: "👑", title: "বাংলাদেশের মহা জিনিয়াস!", desc: "অসাধারণ! ১০-এ ১০ বা ৯ পেয়ে তুমি ব্রেন চ্যালেঞ্জের অপ্রতিদ্বন্দী চ্যাম্পিয়ন!" };
+            }
+
+            finalBadge = badge;
+            document.getElementById('resultPlayerName').innerText = `👤 খেলোয়াড়: ${playerName}`;
+            document.getElementById('resultIcon').innerText = badge.icon;
+            document.getElementById('resultTitle').innerText = badge.title;
+            document.getElementById('resultScore').innerText = `স্কোর: ${score} / ১০`;
+            document.getElementById('resultDesc').innerText = badge.desc;
+
+            playSound('win');
+            speakComment(`খেলা শেষ ${playerName}! তোমার স্কোর ১০ এ ${score}! ${badge.title}`);
+            generateCanvasCard();
+        }
+
+        function restartGame() {
+            setRandomSher();
+            startGame();
+        }
+
+        // --- CANVAS RESULT CARD PNG GENERATION WITH DEVELOPER BY HUZAIFA SANI ---
+        function generateCanvasCard() {
+            const canvas = document.getElementById('resultCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            const grad = ctx.createLinearGradient(0, 0, 600, 660);
+            grad.addColorStop(0, '#190a30');
+            grad.addColorStop(0.5, '#080214');
+            grad.addColorStop(1, '#2c0b47');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 600, 660);
+
+            // Neon Border
+            ctx.strokeStyle = '#ff007f';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(20, 20, 560, 620);
+
+            // Title Header
+            ctx.fillStyle = '#ff007f';
+            ctx.font = 'bold 34px Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText("মাথা নাকি আলু? 🤣", 300, 75);
+
+            ctx.fillStyle = '#00f2fe';
+            ctx.font = 'bold 20px Segoe UI, sans-serif';
+            ctx.fillText(`👤 খেলোয়াড়: ${playerName}`, 300, 110);
+
+            // Result Badge Icon
+            ctx.font = '85px sans-serif';
+            ctx.fillText(finalBadge.icon, 300, 220);
+
+            // Result Title
+            ctx.fillStyle = '#ffea00';
+            ctx.font = 'bold 36px Segoe UI, sans-serif';
+            ctx.fillText(finalBadge.title, 300, 290);
+
+            // Score Box
+            ctx.fillStyle = 'rgba(255, 0, 127, 0.3)';
+            ctx.fillRect(150, 320, 300, 50);
+            ctx.strokeStyle = '#00f2fe';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(150, 320, 300, 50);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px Segoe UI, sans-serif';
+            ctx.fillText(`স্কোর: ${score} / ১০`, 300, 355);
+
+            // Description
+            ctx.fillStyle = '#d1d5db';
+            ctx.font = '18px Segoe UI, sans-serif';
+            ctx.fillText(finalBadge.desc, 300, 420);
+
+            // DEVELOPER BY HUZAIFA SANI PROMINENT CARD
+            ctx.fillStyle = 'rgba(0, 242, 254, 0.18)';
+            ctx.fillRect(70, 470, 460, 65);
+            ctx.strokeStyle = '#00f2fe';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(70, 470, 460, 65);
+
+            ctx.fillStyle = '#00f2fe';
+            ctx.font = 'bold 24px Segoe UI, sans-serif';
+            ctx.fillText("👑 DEVELOPER BY HUZAIFA SANI 👑", 300, 510);
+
+            // Footer Call To Action
+            ctx.fillStyle = '#ff758c';
+            ctx.font = '15px Segoe UI, sans-serif';
+            ctx.fillText("তুমি কি পারবে আমার রেকর্ড ভাঙতে? 🚀", 300, 575);
+            ctx.fillText("Designed & Developed with ❤️ by Huzaifa Sani", 300, 605);
+        }
+
+        function downloadCard() {
+            playSound('click');
+            const canvas = document.getElementById('resultCanvas');
+            const link = document.createElement('a');
+            link.download = `Matha_Naki_Alu_DEVELOPER_BY_HUZAIFA_SANI_${score}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast("📸 PNG ফাইল সফলভাবে ডাউনলোড হয়েছে!");
+        }
+
+        function shareFacebook() {
+            playSound('click');
+            const shareUrl = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, '_blank');
+        }
+
+        function copyResultText() {
+            playSound('click');
+            const text = `🤣 আমি "মাথা নাকি আলু?" গেমে ১০ এর মধ্যে ${score} পেয়েছি!\nব্যাজ: ${finalBadge.icon} ${finalBadge.title}\n👤 খেলোয়াড়: ${playerName}\n👑 DEVELOPER BY HUZAIFA SANI\n\nতুমি কি পারবে আমার রেকর্ড ভাঙতে? খেলে দেখো! 🚀`;
+            navigator.clipboard.writeText(text);
+            showToast("📋 রেজাল্ট কপি হয়েছে!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+</html>
