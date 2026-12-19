@@ -1131,8 +1131,6 @@
                 btn.onclick = () => selectAnswer(opt.isCorrect, qData.comment, btn);
                 grid.appendChild(btn);
             });
-
-            resetTimer();
         }
 
         function use5050() {
@@ -1165,40 +1163,11 @@
             showToast("👥 অডিয়েন্স পোল দেওয়া হয়েছে!");
         }
 
-        function resetTimer() {
-            clearInterval(timerInterval);
-            timer = timerDuration;
-            const timerBadge = document.getElementById('timerBadge');
-            const timerText = document.getElementById('timerText');
-
-            timerText.innerText = timer;
-
-            timerInterval = setInterval(() => {
-                timer--;
-                timerText.innerText = timer;
-
-                if (timer <= 0) {
-                    clearInterval(timerInterval);
-                    handleTimeOut();
-                }
-            }, 1000);
-        }
-
-        function handleTimeOut() {
-            playSound('wrong');
-            document.getElementById('mainCard').classList.add('shake');
-            setTimeout(() => document.getElementById('mainCard').classList.remove('shake'), 400);
-
-            disableOptions();
-            showModal("⏰ সময় শেষ!", "টাইম শেষ হয়ে গেছে! আরেকটু দ্রুত ব্রেন চালাইতে হবে ভাই!", "⏳");
-        }
-
         function disableOptions() {
             document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
         }
 
         function selectAnswer(isCorrect, commentText, clickedBtn) {
-            clearInterval(timerInterval);
             disableOptions();
 
             if (isCorrect) {
@@ -1235,7 +1204,6 @@
 
         // --- FINISH GAME & RESULTS ---
         function finishGame() {
-            clearInterval(timerInterval);
             showScreen('result');
 
             let badge = {};
